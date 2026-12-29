@@ -1,0 +1,8 @@
+{
+  "Frontend Developer": {"html": 5, "css": 5, "javascript": 5, "git": 4, "react": 4, "rest api": 3, "figma": 2, "testing": 2},
+  "Backend Developer": {"python": 5, "sql": 5, "fastapi": 4, "rest api": 5, "git": 4, "mysql": 3, "docker": 3, "testing": 3},
+  "Full Stack Developer": {"html": 4, "css": 3, "javascript": 5, "react": 4, "python": 4, "rest api": 5, "sql": 4, "git": 4, "docker": 2},
+  "Data Analyst": {"sql": 5, "excel": 4, "python": 4, "pandas": 4, "statistics": 5, "data visualization": 4},
+  "Machine Learning Engineer": {"python": 5, "statistics": 5, "pandas": 4, "machine learning": 5, "deep learning": 3, "sql": 3, "git": 3, "docker": 2},
+  "Java Developer": {"java": 5, "data structures": 5, "sql": 4, "spring boot": 4, "rest api": 4, "git": 4, "testing": 3}
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Gap Analyzer</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:16px;background:#f5f7fb;color:#1c2333}
+.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 4px #0001}
+select,textarea,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccd;border-radius:8px}
+button{background:#3453d1;color:#fff;border:0;margin-top:10px;cursor:pointer}
+.bar{height:10px;background:#e4e8f5;border-radius:5px}.bar div{height:100%;background:#3453d1;border-radius:5px}
+</style>
+</head>
+<body>
+<h1>Student Skill Gap Analyzer</h1>
+<form class="card" id="f">
+  <label>Target role<select id="role"></select></label>
+  <p><label>Your skills, one per line as <b>skill: level (1-5)</b>
+  <textarea id="skills" rows="7">python: 3
+html: 4
+css: 3
+javascript: 3
+sql: 2</textarea></label></p>
+  <button>Analyze</button>
+</form>
+<div id="out" aria-live="polite"></div>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text, parent) => { const e = document.createElement(tag); e.textContent = text; parent.append(e); return e; };
+const card = () => { const d = el("div", "", $("out")); d.className = "card"; return d; };
+const bar = (pct, parent) => { const b = el("div", "", parent); b.className = "bar"; el("div", "", b).style.width = pct + "%"; };
+
+fetch("/api/roles").then(r => r.json()).then(r => Object.keys(r).forEach(n => el("option", n, $("role"))));
+
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  const skills = {};
+  for (const line of $("skills").value.split("\n")) {
+    if (!line.trim()) continue;
+    const [name, level = "3"] = line.split(":");
+    const n = Number(level);
+    if (!Number.isInteger(n) || n < 0 || n > 5) { $("out").textContent = "Check this line: " + line; return; }
+    skills[name.trim()] = n;
+  }
+  const res = await fetch("/api/analyze", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({role: $("role").value, skills})});
+  if (!res.ok) { $("out").textContent = "Analysis failed."; return; }
+  const d = await res.json();
+  $("out").textContent = "";
+  const top = card();
+  el("h2", `${d.match}% match for ${d.role}`, top); bar(d.match, top);
+  el("p", d.gaps.length ? `About ${d.total_hours} hours of learning (rough estimate)` : "No gaps found.", top);
+  el("p", "Closest roles: " + d.closest_roles.map(r => `${r.role} (${r.similarity}%)`).join(", "), top);
+  d.gaps.forEach((g, i) => {
+    const c = card();
+    el("h3", `${i + 1}. ${g.skill}: level ${g.current} → ${g.required}`, c); bar(g.current / g.required * 100, c);
+    const a = el("a", g.resource, el("p", "Learn: ", c)); a.href = g.url; a.target = "_blank"; a.rel = "noopener";
+    el("p", `Practice: ${g.project} (~${g.hours} h)`, c);
+  });
+};
+</script>
+</body>
+</html>

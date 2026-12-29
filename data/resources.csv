@@ -1,0 +1,23 @@
+skill,description,resource,url,project,hours
+html,HTML semantic elements forms accessibility web page structure,MDN HTML guide,https://developer.mozilla.org/en-US/docs/Learn,Build a semantic resume page with a contact form,15
+css,CSS flexbox grid responsive layout styling animations,web.dev Learn CSS,https://web.dev/learn/css,Make a responsive landing page,25
+javascript,JavaScript functions DOM events async fetch web frontend,The Modern JavaScript Tutorial,https://javascript.info,Build a to-do app with local storage,40
+react,React components hooks state frontend javascript,React official tutorial,https://react.dev/learn,Build a searchable product list,30
+git,Git version control branches commits GitHub collaboration,Pro Git book,https://git-scm.com/book,Publish a project using branches and pull requests,10
+rest api,REST API HTTP methods status codes JSON backend endpoints,MDN HTTP documentation,https://developer.mozilla.org/en-US/docs/Web/HTTP,Design and consume a CRUD API,15
+figma,Figma UI design prototype wireframe,Figma Help Center,https://help.figma.com,Design a three screen mobile prototype,12
+testing,testing unit tests pytest assertions quality,pytest documentation,https://docs.pytest.org,Write tests for an existing project,15
+python,Python programming functions classes modules data,Official Python tutorial,https://docs.python.org/3/tutorial/,Build a command line expense tracker,35
+sql,SQL queries joins group by database tables,SQLBolt,https://sqlbolt.com,Write reports over a student marks database,20
+fastapi,FastAPI Python backend REST API endpoints validation,FastAPI tutorial,https://fastapi.tiangolo.com/tutorial/,Build a notes API,20
+mysql,MySQL database server SQL indexes schema,MySQL tutorial,https://dev.mysql.com/doc/refman/8.4/en/tutorial.html,Design a library database,15
+docker,Docker containers images deployment,Docker get started,https://docs.docker.com/get-started/,Containerise an API,12
+excel,Excel spreadsheet formulas pivot tables data analysis,Microsoft Excel training,https://support.microsoft.com/excel,Build a sales summary with pivot tables,15
+pandas,pandas Python dataframe data cleaning analysis,pandas getting started,https://pandas.pydata.org/docs/getting_started/,Clean and analyse a public dataset,25
+statistics,statistics probability distributions hypothesis testing data,Khan Academy statistics,https://www.khanacademy.org/math/statistics-probability,Explain the findings from a survey dataset,40
+data visualization,data visualization charts dashboard matplotlib,Matplotlib tutorials,https://matplotlib.org/stable/tutorials/,Create a five chart report,15
+machine learning,machine learning regression classification scikit-learn model evaluation,scikit-learn user guide,https://scikit-learn.org/stable/user_guide.html,Train and evaluate a placement predictor,45
+deep learning,deep learning neural networks PyTorch,PyTorch tutorials,https://pytorch.org/tutorials/,Train an image classifier,40
+java,Java programming object oriented classes collections,dev.java Learn,https://dev.java/learn/,Build a bank account system,40
+data structures,data structures algorithms arrays trees graphs sorting,VisuAlgo,https://visualgo.net,Implement core structures from scratch,50
+spring boot,Spring Boot Java backend REST API,Spring guides,https://spring.io/guides,Build a student records service,30
